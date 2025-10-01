@@ -1,0 +1,96 @@
+import os
+
+# Estrutura de pastas
+estrutura = [
+    "aprovacao-caveira/public",
+    "aprovacao-caveira/src/assets",
+    "aprovacao-caveira/src/components",
+    "aprovacao-caveira/src/data/materias/linguaportuguesa",
+    "aprovacao-caveira/src/data/materias/direitoPenal",
+    "aprovacao-caveira/src/data/materias/raciocinioLogico"
+]
+
+# Arquivos principais com conteúdo básico
+arquivos = {
+    "aprovacao-caveira/package.json": """{
+  "name": "aprovacao-caveira",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "tailwindcss": "^3.3.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  }
+}""",
+
+    "aprovacao-caveira/tailwind.config.js": """module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        neonBlue: "#00f0ff",
+        neonPink: "#ff00ff",
+        darkBg: "#0f0f1a"
+      },
+      fontFamily: {
+        futuristic: ["Orbitron", "sans-serif"]
+      }
+    },
+  },
+  plugins: [],
+};""",
+
+    "aprovacao-caveira/src/App.js": """import React from "react";
+import Navbar from "./components/Navbar";
+import Home from "./components/Home";
+import Questoes from "./components/Questoes";
+import Simulados from "./components/Simulados";
+import Cronograma from "./components/Cronograma";
+import Biblioteca from "./components/Biblioteca";
+
+function App() {
+  const [page, setPage] = React.useState("home");
+
+  return (
+    <div
+      className="min-h-screen text-white font-futuristic bg-cover bg-center"
+      style={{
+        backgroundImage: "url('/assets/pcba_operacional.jpg')",
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      <div className="bg-black bg-opacity-60 min-h-screen">
+        <Navbar setPage={setPage} />
+        <div className="p-4">
+          {page === "home" && <Home />}
+          {page === "questoes" && <Questoes />}
+          {page === "simulados" && <Simulados />}
+          {page === "cronograma" && <Cronograma />}
+          {page === "biblioteca" && <Biblioteca />}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;"""
+}
+
+# Criar pastas
+for pasta in estrutura:
+    os.makedirs(pasta, exist_ok=True)
+
+# Criar arquivos
+for caminho, conteudo in arquivos.items():
+    with open(caminho, "w", encoding="utf-8") as f:
+        f.write(conteudo)
+
+print("✅ Projeto 'Aprovação Caveira' criado com sucesso!")
